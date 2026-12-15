@@ -1,1 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aazan Ahmad — Software Engineering Student & Java Developer</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(17, 24, 39, 0.85);
+      --surface-elevated: rgba(24, 34, 54, 0.95);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent-1: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #f97316;
+      --glow: rgba(56, 189, 248, 0.25);
+    }
 
+    body[data-vibe="ember"] {
+      --accent-1: #fb923c;
+      --accent-2: #f43f5e;
+      --accent-3: #facc15;
+      --glow: rgba(251, 146, 60, 0.25);
+    }
+
+    body[data-vibe="mint"] {
+      --accent-1: #2dd4bf;
+      --accent-2: #3b82f6;
+      --accent-3: #a3e635;
+      --glow: rgba(45, 212, 191, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(249, 115, 22, 0.1), transparent 45%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 10px var(--accent-1);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.2); }
+    }
+
+    .vibe-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .vibe-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .vibe-btn.active, .vibe-btn:hover {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #070b14;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(145deg, rgba(19, 28, 46, 0.95), rgba(13, 18, 30, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.6rem;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 20px 50px -20px var(--glow);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-1);
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffffff 10%, var(--accent-1) 65%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .bio {
+      color: #cbd5e1;
+      font-size: 1rem;
+      margin-bottom: 1.8rem;
+      max-width: 64ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.68rem 1.3rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-elevated);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-1);
+      box-shadow: 0 10px 24px -12px var(--glow);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #070b14;
+      border: none;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 2.4rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin-left: 0.5rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .card-mini {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .card-mini:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-1);
+    }
+
+    .card-mini h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      color: #ffffff;
+    }
+
+    .card-mini p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .tag {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-2);
+      color: #ffffff;
+    }
+
+    .project-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(168, 85, 247, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .project-box a {
+      color: var(--accent-1);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .project-box a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      header, section {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span class="status-badge">
+        <span class="dot"></span>
+        UCP Lahore • BSSE 3rd Semester
+      </span>
+      <div class="vibe-switcher" role="group" aria-label="Accent color theme">
+        <span>Vibe:</span>
+        <button class="vibe-btn active" data-vibe="cyber">Cyber</button>
+        <button class="vibe-btn" data-vibe="ember">Ember</button>
+        <button class="vibe-btn" data-vibe="mint">Mint</button>
+      </div>
+    </div>
+
+    <header>
+      <div class="role-tag">Java & OOP Developer • Backend & Systems Learner • Visual Designer</div>
+      <h1>Aazan Ahmad</h1>
+      <p class="subtitle">Software Engineering Student at University of Central Punjab (UCP)</p>
+      <p class="bio">
+        Building strong backend and core software foundations in Object-Oriented Programming with Java and low-level systems in COAL, paired with web structuring (HTML/CSS) and visual design skills from Adobe Illustrator and Photoshop.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/aazan-ahmad" target="_blank" rel="noopener">Explore GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/aazan-ahmad-dev" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>⚡ Current Focus</h2>
+      <div class="grid-two">
+        <div class="card-mini">
+          <h3>Object-Oriented Programming (Java)</h3>
+          <p>Designing structured, multi-class Java applications using encapsulation, inheritance, and polymorphism in IntelliJ IDEA.</p>
+        </div>
+        <div class="card-mini">
+          <h3>Computer Organization & Assembly (COAL)</h3>
+          <p>Diving into registers, memory hierarchy, instruction flow, and how code runs close to the metal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🛠️ Stack & Creative Toolkit</h2>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">Adobe Illustrator</span>
+        <span class="tag">Adobe Photoshop</span>
+        <span class="tag">IntelliJ IDEA</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">Git & GitHub</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>🚀 Projects In Motion</h2>
+      <div class="project-box">
+        First Java OOP repositories and upcoming builds are on the way. Track new code drops at
+        <a href="https://github.com/aazan-ahmad" target="_blank" rel="noopener">github.com/aazan-ahmad</a>.
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Aazan Ahmad • Hosted on GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".vibe-btn");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const vibe = btn.getAttribute("data-vibe");
+        if (vibe === "cyber") {
+          document.body.removeAttribute("data-vibe");
+        } else {
+          document.body.setAttribute("data-vibe", vibe);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
